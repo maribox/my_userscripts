@@ -1,12 +1,15 @@
 // ==UserScript==
 // @name         ChatGPT Message Queue
 // @namespace    https://github.com/maribox/my_userscripts
+// @license MIT
 // @version      1.0.0
-// @description  Queue prompts while ChatGPT is generating / Send message while ChatGPT is still thinking and automatically send when ChatGPT is ready. Inline queue UI with drag-to-reorder, edit/delete, merge toggle, per-conversation persistence. Mostly Vibe Coded so don't blame me 🤠 (the code is not great, but it works ig...). Also images don't work since that's a whole 'nother beast.
+// @description  Send message while ChatGPT is still thinking and automatically send when ChatGPT is ready. Inline queue UI with drag-to-reorder, edit/delete, merge queue items option and persistence. (the code is not great, but it works ig...). Also images don't work since that's a whole 'nother beast.
 // @match        https://chatgpt.com/*
 // @match        https://chat.openai.com/*
 // @run-at       document-idle
 // @grant        none
+// @downloadURL https://update.greasyfork.org/scripts/561517/ChatGPT%20Message%20Queue.user.js
+// @updateURL https://update.greasyfork.org/scripts/561517/ChatGPT%20Message%20Queue.meta.js
 // ==/UserScript==
 
 (() => {
