@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         ChatGPT Message Queue
+// @namespace    https://github.com/maribox/my_userscripts
 // @version      1.0.0
-// @description  Queue prompts while ChatGPT is generating / Send message while ChatGPT is still thinking and automatically send when ChatGPT is ready. Inline queue UI with drag-to-reorder, edit/delete, merge toggle, per-conversation persistence. Mostly Vibe Coded so don't blame me 🤠. Also images don't work since that's a whole 'nother beast.
+// @description  Queue prompts while ChatGPT is generating / Send message while ChatGPT is still thinking and automatically send when ChatGPT is ready. Inline queue UI with drag-to-reorder, edit/delete, merge toggle, per-conversation persistence. Mostly Vibe Coded so don't blame me 🤠 (the code is not great, but it works ig...). Also images don't work since that's a whole 'nother beast.
 // @match        https://chatgpt.com/*
 // @match        https://chat.openai.com/*
 // @run-at       document-idle
@@ -383,8 +384,7 @@
         ].join(';');
     }
 
-    // Make the text vertically centered for single-line cases, but still wraps nicely.
-    // Then nudge down a couple px to look centered in the actual box.
+    // Make the text vertically centered
     function queueTextStyle() {
         return [
             'flex:1',
@@ -914,7 +914,6 @@
     }
 
     function beginInlineEdit(index) {
-        // unchanged logic, but we keep it simple: edit mode rebuilds rows without animations
         const host = ensureQueueHost();
         if (!host) return;
         if (index < 0 || index >= promptQueue.length) return;
